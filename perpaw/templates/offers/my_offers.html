@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Le Mie Offerte - Per&Paw{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1><i class="fas fa-tags"></i> Le Mie Offerte</h1>
+    
+    {% if offers %}
+    <div class="row">
+        {% for offer in offers %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5>{{ offer.product.name }}</h5>
+                            <p class="text-muted mb-1">Prezzo originale: <s>€{{ offer.product.price }}</s></p>
+                            <p class="mb-1"><strong>La tua offerta: €{{ offer.offered_price }}</strong></p>
+                            <small class="text-muted">Sconto: {{ offer.discount_percentage }}%</small>
+                        </div>
+                        <div>
+                            {% if offer.status == 'pending' %}
+                            <span class="badge bg-warning">In Attesa</span>
+                            {% elif offer.status == 'accepted' %}
+                            <span class="badge bg-success">Accettata</span>
+                            {% elif offer.status == 'rejected' %}
+                            <span class="badge bg-danger">Rifiutata</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ offer.get_status_display }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if offer.message %}
+                    <div class="mt-2">
+                        <small class="text-muted"><strong>Il tuo messaggio:</strong></small>
+                        <p class="small">{{ offer.message }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if offer.admin_response %}
+                    <div class="alert alert-info small mb-2">
+                        <strong>Risposta:</strong> {{ offer.admin_response }}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">{{ offer.created_at|date:"d/m/Y H:i" }}</small>
+                        <div>
+                            {% if offer.status == 'accepted' %}
+                            <a href="{% url 'shop:product_detail' offer.product.slug %}" class="btn btn-sm btn-success">
+                                <i class="fas fa-shopping-cart"></i> Acquista Ora
+                            </a>
+                            {% elif offer.status == 'pending' %}
+                            <a href="{% url 'offers:cancel_offer' offer.id %}" class="btn btn-sm btn-outline-danger">
+                                Annulla
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-tag fa-5x text-muted mb-3"></i>
+        <h3>Nessuna offerta ancora</h3>
+        <p class="text-muted">Non hai ancora fatto offerte per nessun prodotto</p>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary">
+            Esplora Prodotti
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

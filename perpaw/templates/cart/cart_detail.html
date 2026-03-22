@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrello - Per&Paw{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4"><i class="fas fa-shopping-cart"></i> Il Tuo Carrello</h1>
+    
+    {% if cart %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for item in cart %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" class="img-fluid" alt="{{ item.product.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h5>{{ item.product.name }}</h5>
+                            {% if item.size or item.color %}
+                            <p class="mb-1">
+                                {% if item.size %}<span class="badge" style="background: var(--cz-beige); color: var(--cz-black);"><i class="fas fa-ruler"></i> Taglia: {{ item.size }}</span>{% endif %}
+                                {% if item.color %}<span class="badge" style="background: var(--cz-gold); color: var(--cz-black);"><i class="fas fa-palette"></i> Colore: {{ item.color }}</span>{% endif %}
+                            </p>
+                            {% endif %}
+                            <p class="text-muted">€{{ item.price }}</p>
+                            <form action="{% url 'cart:cart_update' item.product.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control" style="width: 80px;">
+                                <button type="submit" class="btn btn-sm btn-outline-primary mt-2">Aggiorna</button>
+                            </form>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <p><strong>€{{ item.total_price }}</strong></p>
+                            <form action="{% url 'cart:cart_remove' item.product.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">Rimuovi</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Riepilogo</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <strong>Totale:</strong>
+                        <strong class="text-primary">€{{ cart.get_total_price }}</strong>
+                    </div>
+                    <a href="{% url 'orders:order_create' %}" class="btn btn-primary w-100 mt-3">Checkout</a>
+                    <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary w-100 mt-2">Continua</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <h3>Carrello vuoto</h3>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary mt-3">Vai ai Prodotti</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

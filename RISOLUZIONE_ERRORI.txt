@@ -1,0 +1,152 @@
+═══════════════════════════════════════════════════════════
+  🔧 RISOLUZIONE ERRORE "import_module" 
+═══════════════════════════════════════════════════════════
+
+ERRORE CHE HAI RICEVUTO:
+"File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked"
+
+CAUSA:
+Mancano alcuni file __init__.py o models.py nelle app Django.
+
+═══════════════════════════════════════════════════════════
+✅ SOLUZIONE RAPIDA
+═══════════════════════════════════════════════════════════
+
+Esegui questi comandi nella cartella del progetto:
+
+# Windows (PowerShell):
+echo "# cart models" > cart\models.py
+echo "# payments models" > payments\models.py
+echo "" > cart\__init__.py
+echo "" > payments\__init__.py
+
+# Mac/Linux:
+touch cart/__init__.py payments/__init__.py
+echo "# cart models" > cart/models.py
+echo "# payments models" > payments/models.py
+
+Poi riavvia:
+python manage.py runserver
+
+═══════════════════════════════════════════════════════════
+🔍 VERIFICA FILE NECESSARI
+═══════════════════════════════════════════════════════════
+
+Ogni app Django deve avere questi file:
+
+accounts/
+  ├── __init__.py  ✓
+  ├── models.py    ✓
+  ├── views.py     ✓
+  ├── urls.py      ✓
+  └── admin.py     ✓
+
+shop/
+  ├── __init__.py  ✓
+  ├── models.py    ✓
+  ├── views.py     ✓
+  └── ...
+
+cart/
+  ├── __init__.py  ✓ IMPORTANTE!
+  ├── models.py    ✓ IMPORTANTE! (può essere vuoto)
+  ├── views.py     ✓
+  └── ...
+
+orders/
+  ├── __init__.py  ✓
+  ├── models.py    ✓
+  └── ...
+
+payments/
+  ├── __init__.py  ✓ IMPORTANTE!
+  ├── models.py    ✓ IMPORTANTE! (può essere vuoto)
+  ├── views.py     ✓
+  └── ...
+
+reviews/
+  ├── __init__.py  ✓
+  ├── models.py    ✓
+  └── ...
+
+═══════════════════════════════════════════════════════════
+📝 CONTENUTO FILE VUOTI
+═══════════════════════════════════════════════════════════
+
+Se cart/models.py o payments/models.py sono vuoti o mancanti,
+creali con questo contenuto:
+
+--- cart/models.py ---
+# Il carrello usa la sessione, non il database
+
+--- payments/models.py ---
+# I pagamenti sono gestiti tramite API esterne (Stripe/PayPal)
+
+═══════════════════════════════════════════════════════════
+🔧 SCRIPT AUTOMATICO
+═══════════════════════════════════════════════════════════
+
+Crea un file fix.py nella root del progetto:
+
+--- fix.py ---
+import os
+
+apps = ['accounts', 'shop', 'cart', 'orders', 'payments', 'reviews']
+files = ['__init__.py', 'models.py', 'views.py', 'admin.py', 'urls.py', 'apps.py']
+
+for app in apps:
+    if not os.path.exists(app):
+        os.makedirs(app)
+    
+    for file in files:
+        filepath = os.path.join(app, file)
+        if not os.path.exists(filepath):
+            with open(filepath, 'w') as f:
+                if file == 'models.py':
+                    f.write(f"# {app} models\n")
+                elif file == '__init__.py':
+                    f.write(f"# {app} app\n")
+                else:
+                    f.write(f"# {app} {file}\n")
+            print(f"✓ Creato: {filepath}")
+
+print("\n✅ File mancanti creati!")
+---
+
+Poi esegui:
+python fix.py
+
+═══════════════════════════════════════════════════════════
+❓ ALTRI ERRORI COMUNI
+═══════════════════════════════════════════════════════════
+
+ERRORE: "No module named 'crispy_forms'"
+SOLUZIONE: pip install django-crispy-forms
+
+ERRORE: "No such table"
+SOLUZIONE: python manage.py migrate
+
+ERRORE: "ALLOWED_HOSTS"
+SOLUZIONE: Aggiungi il tuo dominio in settings.py
+
+ERRORE: "SECRET_KEY"
+SOLUZIONE: Va bene per sviluppo locale
+
+═══════════════════════════════════════════════════════════
+✅ VERIFICA FINALE
+═══════════════════════════════════════════════════════════
+
+Dopo aver sistemato, verifica con:
+
+python manage.py check
+
+Se dice "System check identified no issues", sei a posto!
+
+Poi:
+python manage.py runserver
+
+Dovrebbe avviarsi senza errori! 🎉
+
+═══════════════════════════════════════════════════════════
+
+Se persiste l'errore, inviami il messaggio completo!

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="container my-5"><h1>Ordine #{{ order.id }}</h1><p>Status: {{ order.get_status_display }} - €{{ order.total }}</p></div>{% endblock %}

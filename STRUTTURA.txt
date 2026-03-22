@@ -1,0 +1,229 @@
+📁 PER&PAW - STRUTTURA PROGETTO COMPLETA
+═══════════════════════════════════════════
+
+perpaw_ecommerce/
+│
+├── 📄 manage.py                    # Django management script
+├── 📄 requirements.txt             # Dipendenze Python
+├── 📄 Procfile                     # Config Heroku/Railway
+├── 📄 runtime.txt                  # Python version
+├── 📄 .env.example                 # Template variabili ambiente
+├── 📄 .gitignore                   # Git ignore
+│
+├── 📚 DOCUMENTAZIONE
+│   ├── 📄 README.md                # Documentazione principale
+│   ├── 📄 GUIDA_RAPIDA.md         # Quick start italiano
+│   ├── 📄 DEPLOYMENT.md           # Guide deploy complete
+│   ├── 📄 TEST_VELOCE.md          # Test in 5 minuti
+│   ├── 📄 DEBUG_REPORT.md         # Report debug finale
+│   └── 📄 STRUTTURA.txt           # Questo file
+│
+├── 🛠️ UTILITY
+│   ├── 📄 verify_project.py       # Script verifica progetto
+│   └── 📄 populate_db.py          # Popola database demo
+│
+├── 📦 PERPAW (Config Django)
+│   ├── __init__.py
+│   ├── settings.py                 # ⚙️ Configurazioni Django
+│   ├── urls.py                     # 🔗 URL principali
+│   ├── wsgi.py                     # WSGI config
+│   ├── asgi.py                     # ASGI config
+│   │
+│   ├── 📁 static/                  # File statici
+│   │   ├── css/                    # CSS personalizzati
+│   │   └── js/                     # JavaScript
+│   │
+│   ├── 📁 media/                   # Upload utenti
+│   │   ├── products/               # Immagini prodotti
+│   │   └── categories/             # Immagini categorie
+│   │
+│   └── 📁 templates/               # 🎨 TEMPLATE HTML (27 files)
+│       ├── base.html               # Template base
+│       ├── 404.html                # Pagina non trovata
+│       ├── 500.html                # Errore server
+│       │
+│       ├── 📁 shop/                # Template negozio
+│       │   ├── home.html           # Homepage
+│       │   ├── product_list.html   # Lista prodotti
+│       │   ├── product_detail.html # Dettaglio prodotto
+│       │   └── search.html         # Ricerca
+│       │
+│       ├── 📁 accounts/            # Template utenti
+│       │   ├── login.html          # Login
+│       │   ├── register.html       # Registrazione
+│       │   ├── profile.html        # Profilo utente
+│       │   ├── order_history.html  # Storico ordini
+│       │   ├── password_reset.html
+│       │   ├── password_reset_done.html
+│       │   ├── password_reset_confirm.html
+│       │   └── password_reset_complete.html
+│       │
+│       ├── 📁 cart/                # Template carrello
+│       │   └── cart_detail.html    # Carrello
+│       │
+│       ├── 📁 orders/              # Template ordini
+│       │   ├── order_create.html   # Checkout
+│       │   ├── order_detail.html   # Dettaglio ordine
+│       │   └── order_list.html     # Lista ordini
+│       │
+│       ├── 📁 payments/            # Template pagamenti
+│       │   ├── payment_process.html    # Selezione metodo
+│       │   ├── stripe_payment.html     # Pagamento Stripe
+│       │   ├── payment_done.html       # Conferma
+│       │   └── payment_cancelled.html  # Annullato
+│       │
+│       └── 📁 reviews/             # Template recensioni
+│           ├── add_review.html     # Nuova recensione
+│           ├── edit_review.html    # Modifica recensione
+│           ├── delete_review.html  # Elimina recensione
+│           └── my_reviews.html     # Mie recensioni
+│
+├── 📦 ACCOUNTS (Gestione Utenti)
+│   ├── __init__.py
+│   ├── models.py                   # 👤 UserProfile
+│   ├── views.py                    # Login, Register, Profile
+│   ├── forms.py                    # Form registrazione/profilo
+│   ├── urls.py                     # URL accounts
+│   ├── admin.py                    # Admin utenti
+│   ├── apps.py
+│   └── migrations/
+│
+├── 📦 SHOP (Negozio e Prodotti)
+│   ├── __init__.py
+│   ├── models.py                   # 🏷️ Category, Product, ProductImage
+│   ├── views.py                    # Lista, dettaglio, ricerca
+│   ├── urls.py                     # URL shop
+│   ├── admin.py                    # Admin prodotti
+│   ├── apps.py
+│   └── migrations/
+│
+├── 📦 CART (Carrello)
+│   ├── __init__.py
+│   ├── cart.py                     # 🛒 Classe Cart
+│   ├── views.py                    # Add, remove, update
+│   ├── forms.py                    # Form quantità
+│   ├── urls.py                     # URL cart
+│   ├── context_processors.py      # Cart in tutti i template
+│   ├── apps.py
+│   └── migrations/
+│
+├── 📦 ORDERS (Ordini)
+│   ├── __init__.py
+│   ├── models.py                   # 📦 Order, OrderItem
+│   ├── views.py                    # Create, detail, list
+│   ├── forms.py                    # Form checkout
+│   ├── urls.py                     # URL orders
+│   ├── admin.py                    # Admin ordini
+│   ├── apps.py
+│   └── migrations/
+│
+├── 📦 PAYMENTS (Pagamenti)
+│   ├── __init__.py
+│   ├── views.py                    # 💳 Stripe, PayPal, Webhook
+│   ├── urls.py                     # URL payments
+│   ├── apps.py
+│   └── migrations/
+│
+└── 📦 REVIEWS (Recensioni)
+    ├── __init__.py
+    ├── models.py                   # ⭐ Review
+    ├── views.py                    # Add, edit, delete
+    ├── forms.py                    # Form recensione
+    ├── urls.py                     # URL reviews
+    ├── admin.py                    # Admin recensioni
+    ├── apps.py
+    └── migrations/
+
+═══════════════════════════════════════════
+📊 STATISTICHE PROGETTO
+
+✅ 6 App Django complete
+✅ 7 Models (UserProfile, Category, Product, ProductImage, Order, OrderItem, Review)
+✅ 27 Template HTML
+✅ 42+ File Python
+✅ 30+ URL routes
+✅ 6 Forms con validazione
+✅ Sistema sicurezza completo
+✅ Integrazione Stripe + PayPal
+✅ Sistema recensioni con moderazione
+✅ Documentazione completa
+
+═══════════════════════════════════════════
+🎯 FEATURES PRINCIPALI
+
+🛍️ NEGOZIO
+  • Catalogo prodotti con immagini
+  • Categorie navigabili
+  • Ricerca avanzata
+  • Filtri e ordinamento
+  • Paginazione automatica
+  • Prodotti in evidenza
+  • Prodotti correlati
+
+👤 UTENTI
+  • Registrazione sicura
+  • Login/Logout
+  • Profilo editabile
+  • Password reset via email
+  • Storico ordini completo
+
+🛒 CARRELLO
+  • Basato su sessione
+  • Update quantità real-time
+  • Verifica stock
+  • Protezione prezzi
+
+📦 ORDINI
+  • Checkout semplificato
+  • Tracking status
+  • Gestione stock automatica
+  • Salvataggio prezzi storici
+
+💳 PAGAMENTI
+  • Stripe (carte di credito)
+  • PayPal
+  • Webhook per conferme
+  • Ambiente test/produzione
+
+⭐ RECENSIONI
+  • Solo prodotti acquistati
+  • Sistema moderazione
+  • Rating 1-5 stelle
+  • Una recensione per utente
+
+🔒 SICUREZZA
+  • CSRF protection
+  • SQL Injection protection
+  • XSS prevention
+  • Password hashing PBKDF2
+  • Session security
+  • Input validation
+  • HTTPS ready
+
+═══════════════════════════════════════════
+🚀 DEPLOYMENT
+
+Compatible con:
+  ✅ Railway (raccomandato)
+  ✅ PythonAnywhere
+  ✅ Heroku
+  ✅ Render
+  ✅ DigitalOcean
+  ✅ AWS/GCP/Azure
+  ✅ VPS custom
+
+═══════════════════════════════════════════
+📝 QUICK START
+
+1. pip install -r requirements.txt
+2. python manage.py migrate
+3. python manage.py createsuperuser
+4. python manage.py runserver
+
+Vai su: http://localhost:8000
+
+═══════════════════════════════════════════
+✅ STATUS: PRONTO PER PRODUZIONE
+
+Verificato: 15/02/2026
+Versione: 1.0

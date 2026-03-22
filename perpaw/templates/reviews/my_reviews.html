@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Le Mie Recensioni - Per&Paw{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h1>Le Mie Recensioni</h1>
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ review.product.name }}</h5>
+            <div class="star-rating">{{ review.stars }}</div>
+            <h6>{{ review.title }}</h6>
+            <p>{{ review.comment }}</p>
+            <p class="text-muted small">
+                Pubblicata: {{ review.created_at|date:"d/m/Y" }}
+                {% if review.approved %}
+                <span class="badge bg-success">Approvata</span>
+                {% else %}
+                <span class="badge bg-warning">In Moderazione</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'reviews:edit_review' review.id %}" class="btn btn-sm btn-primary">Modifica</a>
+            <a href="{% url 'reviews:delete_review' review.id %}" class="btn btn-sm btn-danger">Elimina</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Non hai ancora scritto recensioni.</p>
+    {% endfor %}
+</div>
+{% endblock %}

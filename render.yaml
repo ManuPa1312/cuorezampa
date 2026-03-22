@@ -1,0 +1,29 @@
+databases:
+  - name: cuorezampa-db
+    databaseName: cuorezampa
+    user: cuorezampa
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: cuorezampa
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: "./build.sh"
+    startCommand: "python manage.py ensuresu && gunicorn perpaw.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: RENDER
+        value: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cuorezampa-db
+          property: connectionString

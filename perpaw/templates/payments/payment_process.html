@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Pagamento - Per&Paw{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4"><i class="fas fa-credit-card"></i> Seleziona Metodo di Pagamento</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="alert alert-info">
+                <h5><i class="fas fa-receipt"></i> Ordine #{{ order.id }}</h5>
+                <p class="mb-1"><strong>Totale da pagare: €{{ order.total }}</strong></p>
+                <p class="mb-1">Destinatario: {{ order.full_name }}</p>
+                <p class="mb-0">Indirizzo: {{ order.full_address }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        {% if stripe_available %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm hover-shadow">
+                <div class="card-body text-center p-4">
+                    <i class="fab fa-cc-stripe fa-5x text-primary mb-3"></i>
+                    <h3 class="mb-3">Carta di Credito/Debito</h3>
+                    <p class="text-muted mb-4">Pagamento sicuro con Stripe</p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Visa, Mastercard, American Express</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Pagamento immediato</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Crittografia SSL</li>
+                    </ul>
+                    <a href="{% url 'payments:stripe_payment' %}" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-credit-card"></i> Paga con Carta
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if paypal_available %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm hover-shadow">
+                <div class="card-body text-center p-4">
+                    <i class="fab fa-paypal fa-5x text-info mb-3"></i>
+                    <h3 class="mb-3">PayPal</h3>
+                    <p class="text-muted mb-4">Pagamento sicuro con PayPal</p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Usa il tuo account PayPal</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Protezione acquirente</li>
+                        <li class="mb-2"><i class="fas fa-check text-success"></i> Veloce e sicuro</li>
+                    </ul>
+                    <a href="{% url 'payments:paypal_payment' %}" class="btn btn-info btn-lg w-100 text-white">
+                        <i class="fab fa-paypal"></i> Paga con PayPal
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if not stripe_available and not paypal_available %}
+        <div class="col-12">
+            <div class="alert alert-warning">
+                <h4><i class="fas fa-exclamation-triangle"></i> Metodi di pagamento non configurati</h4>
+                <p>I metodi di pagamento non sono ancora stati configurati.</p>
+                <p class="mb-0">Il tuo ordine è stato registrato con ID #{{ order.id }}, ma dovrai completare il pagamento in seguito.</p>
+            </div>
+            <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-primary">Visualizza Ordine</a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5><i class="fas fa-shield-alt text-success"></i> Pagamenti Sicuri al 100%</h5>
+                    <p class="mb-0">Tutti i pagamenti sono protetti con crittografia SSL. I tuoi dati sono al sicuro.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'cart:cart_detail' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Torna al Carrello
+        </a>
+    </div>
+</div>
+
+<style>
+.hover-shadow {
+    transition: all 0.3s;
+}
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+}
+</style>
+{% endblock %}

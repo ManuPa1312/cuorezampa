@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Modifica Recensione - Per&Paw{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h1>Modifica Recensione</h1>
+    <h3>{{ review.product.name }}</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Aggiorna Recensione</button>
+        <a href="{% url 'reviews:my_reviews' %}" class="btn btn-secondary">Annulla</a>
+    </form>
+</div>
+{% endblock %}

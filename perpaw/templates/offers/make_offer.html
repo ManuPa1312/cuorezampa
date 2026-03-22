@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Fai un'Offerta - {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-tag"></i> Fai un'Offerta</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <h5>{{ product.name }}</h5>
+                            <p class="text-muted">{{ product.description|truncatewords:20 }}</p>
+                            <h3 class="text-primary">Prezzo: €{{ product.price }}</h3>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h5 class="mb-3">La tua Offerta</h5>
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.offered_price.label }}</label>
+                            {{ form.offered_price }}
+                            {% if form.offered_price.help_text %}
+                            <small class="form-text text-muted">{{ form.offered_price.help_text }}</small>
+                            {% endif %}
+                            {% if form.offered_price.errors %}
+                            <div class="text-danger">{{ form.offered_price.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.message.label }}</label>
+                            {{ form.message }}
+                            <small class="form-text text-muted">Spiega perché proponi questo prezzo (opzionale)</small>
+                            {% if form.message.errors %}
+                            <div class="text-danger">{{ form.message.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Come funziona:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Invia la tua offerta per questo prodotto</li>
+                                <li>Riceverai una risposta via email entro 24-48 ore</li>
+                                <li>Se accettata, potrai acquistare al prezzo proposto</li>
+                                <li>L'offerta deve essere almeno il 50% del prezzo originale</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Invia Offerta
+                            </button>
+                            <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-outline-secondary">
+                                Annulla
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

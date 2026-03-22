@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5 text-center">
+    <h1>Pagamento Annullato</h1>
+    <p>Il pagamento è stato annullato.</p>
+    <a href="{% url 'cart:cart_detail' %}" class="btn btn-primary">Torna al Carrello</a>
+</div>
+{% endblock %}

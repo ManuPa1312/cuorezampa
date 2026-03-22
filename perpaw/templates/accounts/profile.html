@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Profilo - Per&Paw{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h1>Il Mio Profilo</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ u_form.as_p }}
+        {{ p_form.as_p }}
+        <button type="submit" class="btn btn-primary">Aggiorna Profilo</button>
+    </form>
+    <hr>
+    <h3>I Miei Ordini</h3>
+    {% for order in orders %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5>Ordine #{{ order.id }}</h5>
+            <p>Data: {{ order.created_at|date:"d/m/Y" }} - Totale: €{{ order.total }} - Status: {{ order.get_status_display }}</p>
+            <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-primary">Dettagli</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nessun ordine effettuato.</p>
+    {% endfor %}
+</div>
+{% endblock %}

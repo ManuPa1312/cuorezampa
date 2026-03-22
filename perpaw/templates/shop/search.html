@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Cerca - Per&Paw{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h1>Risultati Ricerca{% if query %} per "{{ query }}"{% endif %}</h1>
+    {% if query %}
+    <p class="text-muted">{{ total }} prodotti trovati</p>
+    {% endif %}
+    
+    <div class="row g-4 mt-3">
+        {% for product in products %}
+        <div class="col-md-3">
+            <div class="card product-card h-100">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+                {% else %}
+                <div class="card-img-top product-img bg-light d-flex align-items-center justify-content-center">
+                    <i class="fas fa-image fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h6>{{ product.name }}</h6>
+                    <p class="h6 text-primary">€{{ product.price }}</p>
+                    <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-sm btn-primary">Dettagli</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-search fa-3x mb-3"></i>
+                <h4>Nessun prodotto trovato</h4>
+                <p>Prova con termini di ricerca diversi</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if products.has_other_pages %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if products.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ products.previous_page_number }}">Precedente</a>
+            </li>
+            {% endif %}
+            {% for num in products.paginator.page_range %}
+            <li class="page-item {% if products.number == num %}active{% endif %}">
+                <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+            {% if products.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ products.next_page_number }}">Successiva</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
